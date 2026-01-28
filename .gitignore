@@ -1,0 +1,68 @@
+# Gradle files
+.gradle
+.gradle/
+build/
+builds/
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# IDE
+.idea/
+.idea/caches/
+.idea/gradle.xml
+.idea/libraries/
+.idea/modules.xml
+.idea/modules/
+.idea/workspace.xml
+.idea/assetWizardSettings.xml
+.idea/dictionaries
+.idea/vcs.xml
+.idea/jsLibraryMappings.xml
+.idea/codeStyles/
+.idea/encodings.xml
+.idea/misc.xml
+.idea/navEditor.xml
+.idea/runConfigurations.xml
+.idea/tasks.xml
+.idea/caches/build_file_checksums.ser
+
+# Android Studio
+*.iml
+/gradlew
+/gradlew.bat
+
+# Mac
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*.swo
+*~
+
+# Misc
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+*.log
+*.jks
+*.keystore
+
+# Built application files
+*.apk
+*.ap_
+*.aab
+
+# NDK
+obj/
+
+# Gradle
+.gradle
+gradlew
+gradlew.bat
+
+# Signing files
+.gradle/
+signing.properties
+release.jks

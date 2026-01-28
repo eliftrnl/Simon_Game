@@ -1,0 +1,38 @@
+# Git attributes for consistent line endings and merge strategies
+
+# Auto detect text files and normalize line endings to LF
+* text=auto
+
+# Java files
+*.java text eol=lf
+*.gradle text eol=lf
+*.gradle.kts text eol=lf
+*.properties text eol=lf
+
+# XML files
+*.xml text eol=lf
+*.manifest text eol=lf
+
+# Markdown
+*.md text eol=lf
+
+# Shell scripts
+*.sh text eol=lf
+*.bash text eol=lf
+
+# Batch files
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files
+*.apk binary
+*.ap_ binary
+*.aab binary
+*.jar binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.zip binary
+*.gz binary
+*.tar binary
