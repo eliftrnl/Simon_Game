@@ -37,7 +37,9 @@ public class ScoreboardActivity extends AppCompatActivity {
         tvFinalScore.setText("Score: " + score);
 
         // Skor ve kullanıcı adını kaydet
-        addOrUpdatePlayerScore(username, score);
+        int highScore = addOrUpdatePlayerScore(username, score);
+        TextView tvHighScore = findViewById(R.id.tvHighScore);
+        tvHighScore.setText("High Score: " + highScore);
 
         btnPlayAgain.setOnClickListener(v -> {
             Intent intent = new Intent(this, GameActivity.class);
@@ -52,9 +54,10 @@ public class ScoreboardActivity extends AppCompatActivity {
         });
     }
 
-    // Skorları güncelle ve SharedPreferences'a kaydet
-    private void addOrUpdatePlayerScore(String username, int score) {
-        if (username == null) return;
+    // Skorları günceller, kaydeder ve oyuncunun en yüksek skorunu döner
+    private int addOrUpdatePlayerScore(String username, int score) {
+        if (username == null) return score;
+        int best = score;
 
         SharedPreferences sp = getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         String jsonString = sp.getString(KEY_LEADERBOARD, null);
@@ -80,6 +83,7 @@ public class ScoreboardActivity extends AppCompatActivity {
                 if (score > ps.score) {
                     ps.score = score; // Sadece yüksekse güncelle
                 }
+                best = ps.score;
                 found = true;
                 break;
             }
@@ -105,6 +109,7 @@ public class ScoreboardActivity extends AppCompatActivity {
             jsonArray.put(obj);
         }
         sp.edit().putString(KEY_LEADERBOARD, jsonArray.toString()).apply();
+        return best;
     }
 
     static class PlayerScore {

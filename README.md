@@ -2,30 +2,34 @@
 
 [![Android CI](https://github.com/eliftrnl/Simon_Game/actions/workflows/android.yml/badge.svg)](https://github.com/eliftrnl/Simon_Game/actions/workflows/android.yml)
 
-Klasik Simon hafıza oyununun Android uygulaması. Oyun her turda diziye yeni bir renk ekler, oyuncu diziyi aynı sırayla tekrarlar.
+[Türkçe](README.tr.md)
 
-## Özellikler
+An Android version of the classic Simon memory game. Each round adds a new color, and the player repeats the sequence in the same order.
 
-- Her turda uzayan ve hızlanan renk dizisi
-- Renk düğmelerinde animasyonlu geri bildirim
-- Oyuncu adına göre puan kaydı
-- Cihazda saklanan ilk 10 skor tablosu
+![Simon Game screens](docs/images/screens.png)
 
-## Nasıl oynanır?
+## Features
 
-1. Adını yaz ve oyunu başlat.
-2. Yanan renkleri izle.
-3. "Your turn!" yazınca aynı sırayla renklere dokun.
-4. Her doğru tur 10 puan kazandırır. Yanlış renkte oyun biter.
+- A color sequence that gets longer and faster every round
+- Animated feedback on the color buttons
+- Scores saved by player name
+- Top 10 leaderboard stored on the device
 
-## Teknolojiler
+## How to play
 
-- Java 11, Android SDK (en az API 24 / Android 7.0, hedef API 36)
+1. Enter your name and start the game.
+2. Watch the colors.
+3. When you see "Your turn!", tap the colors in the same order.
+4. Each correct round gives 10 points. A wrong color ends the game.
+
+## Built with
+
+- Java 11, Android SDK (min API 24 / Android 7.0, target API 36)
 - Material Design, ConstraintLayout, RecyclerView
-- SharedPreferences ve JSON ile skor saklama
+- SharedPreferences and JSON for scores
 - Gradle (Kotlin DSL), GitHub Actions
 
-## Çalıştırma
+## Getting started
 
 ```bash
 git clone https://github.com/eliftrnl/Simon_Game.git
@@ -33,17 +37,17 @@ cd Simon_Game
 ./gradlew installDebug
 ```
 
-Android Studio'da açıp **Run** düğmesiyle de çalıştırabilirsin.
+You can also open it in Android Studio and press **Run**.
 
-## Kod yapısı
+## Code structure
 
-| Sınıf | Görev |
+| Class | Role |
 |---|---|
-| `UsernameActivity` | Oyuncu adı ve skor tablosu |
-| `GameActivity` | Dizi üretimi, animasyon ve oyun kuralları |
-| `ScoreboardActivity` | Sonuç ekranı ve skor kaydı |
-| `LeaderboardAdapter` | Skor listesi |
+| `UsernameActivity` | Player name and leaderboard |
+| `GameActivity` | Sequence, animations and game rules |
+| `ScoreboardActivity` | Result screen and saving scores |
+| `LeaderboardAdapter` | Score list |
 
-## Lisans
+## License
 
 [MIT](LICENSE)
