@@ -1,130 +1,49 @@
-# Simon Game 🎮
+# Simon Game
 
-Simon Game, klasik Simon elektronik oyunun Android uygulaması. Artan zorluk seviyeleri ile hafızanızı test edin!
+[![Android CI](https://github.com/eliftrnl/Simon_Game/actions/workflows/android.yml/badge.svg)](https://github.com/eliftrnl/Simon_Game/actions/workflows/android.yml)
+
+Klasik Simon hafıza oyununun Android uygulaması. Oyun her turda diziye yeni bir renk ekler, oyuncu diziyi aynı sırayla tekrarlar.
 
 ## Özellikler
 
-- 🎨 Modern ve kullanıcı dostu arayüz
-- 🎵 Ses efektleri ve görsel geri bildirimler
-- 📈 Artan zorluk seviyeleri
-- 🎯 Puan sistemi
-- 📱 Android 5.0+ (API 24+) desteği
+- Her turda uzayan ve hızlanan renk dizisi
+- Renk düğmelerinde animasyonlu geri bildirim
+- Oyuncu adına göre puan kaydı
+- Cihazda saklanan ilk 10 skor tablosu
 
-## Ekran Görüntüleri
+## Nasıl oynanır?
 
-<!-- Ekran görüntülerini buraya ekleyin -->
+1. Adını yaz ve oyunu başlat.
+2. Yanan renkleri izle.
+3. "Your turn!" yazınca aynı sırayla renklere dokun.
+4. Her doğru tur 10 puan kazandırır. Yanlış renkte oyun biter.
 
-## Teknoloji Stack
+## Teknolojiler
 
-- **Language**: Java 11
-- **Build System**: Gradle (Kotlin DSL)
-- **Min SDK**: API 24 (Android 5.0)
-- **Target SDK**: API 36 (Android 16)
-- **IDE**: Android Studio
+- Java 11, Android SDK (en az API 24 / Android 7.0, hedef API 36)
+- Material Design, ConstraintLayout, RecyclerView
+- SharedPreferences ve JSON ile skor saklama
+- Gradle (Kotlin DSL), GitHub Actions
 
-### Dependencies
-- AndroidX AppCompat
-- Material Design 3
-- AndroidX Activity
-- AndroidX ConstraintLayout
+## Çalıştırma
 
-## Kurulum
-
-### Gereksinimler
-- Android Studio (2023.1 veya üzeri)
-- JDK 11 veya üzeri
-- Gradle 8.0+
-
-### Adımlar
-
-1. Repoyu klonlayın:
 ```bash
-git clone https://github.com/elifturanli/SimonGame5.git
-cd SimonGame5
-```
-
-2. Android Studio'da açın:
-- Android Studio'yu başlatın
-- "Open" seçeneğini tıklayın
-- Proje klasörünü seçin
-
-3. Projeyi derleyin:
-```bash
-./gradlew build
-```
-
-4. Uygulamayı çalıştırın:
-```bash
+git clone https://github.com/eliftrnl/Simon_Game.git
+cd Simon_Game
 ./gradlew installDebug
 ```
-veya Android Studio'dan "Run" tuşuna basın.
 
-## Nasıl Oynanır
+Android Studio'da açıp **Run** düğmesiyle de çalıştırabilirsin.
 
-1. **Başlat**: "Start" butonuna basarak oyunu başlatın
-2. **Serinizi Takip Edin**: Oyun renkleri ve seslerle dizi gösterir
-3. **Tekrarlayın**: Aynı sırayı tekrarlayın
-4. **Her Tur Zor**: Her başarılı tur, yeni bir renk eklenir
-5. **Hata**: Yanlış rengi seçerseniz oyun biter
+## Kod yapısı
 
-## Geliştirme
-
-### Proje Yapısı
-
-```
-SimonGame5/
-├── app/
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/          # Java kaynak kodları
-│   │   │   ├── res/           # Kaynaklar (layout, drawable, etc.)
-│   │   │   └── AndroidManifest.xml
-│   │   ├── test/              # Unit testler
-│   │   └── androidTest/       # Instrumented testler
-│   └── build.gradle.kts
-├── gradle/                    # Gradle wrapper
-├── build.gradle.kts           # Root build dosyası
-├── settings.gradle.kts        # Proje ayarları
-└── README.md
-```
-
-### Derleme Komutları
-
-```bash
-# Release build
-./gradlew assembleRelease
-
-# Debug build
-./gradlew assembleDebug
-
-# Testleri çalıştır
-./gradlew test
-
-# Instrumented testler
-./gradlew connectedAndroidTest
-
-# ProGuard ile uygulamayı derle
-./gradlew assembleRelease
-```
-
-## Katkıda Bulunma
-
-Katkılarınızı bekliyoruz! Lütfen [CONTRIBUTING.md](CONTRIBUTING.md) dosyasını okuyun.
+| Sınıf | Görev |
+|---|---|
+| `UsernameActivity` | Oyuncu adı ve skor tablosu |
+| `GameActivity` | Dizi üretimi, animasyon ve oyun kuralları |
+| `ScoreboardActivity` | Sonuç ekranı ve skor kaydı |
+| `LeaderboardAdapter` | Skor listesi |
 
 ## Lisans
 
-Bu proje [MIT License](LICENSE) altında lisanslanmıştır. Detaylar için [LICENSE](LICENSE) dosyasını görebilirsiniz.
-
-## İletişim
-
-- **E-posta**: elifturanli@example.com
-- **GitHub**: [@elifturanli](https://github.com/elifturanli)
-
-## Teşekkürler
-
-- Android Developer Community
-- Material Design Guidelines
-
----
-
-**Not**: Bu proje eğitim amaçlı geliştirilmiştir.
+[MIT](LICENSE)
